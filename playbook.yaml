@@ -1,23 +1,12 @@
 ---
-- name: Installing and updating packages
+- name: Create Directory on Linux Server
   hosts: all
-  become: yes
+  become: true
 
   tasks:
-    - name: Check supported OS
-      ansible.builtin.fail:
-        msg: "This playbook supports Ubuntu and RedHat"
-      when: >
-        ansible_facts['os_family'] != 'RedHat' and
-        ansible_facts['os_family'] != 'Debian'
-
-    - name: Install Apache
-      ansible.builtin.package:
-        name: "{{ package_name }}"
-        state: present
-
-    - name: Enable and start service
-      ansible.builtin.systemd_service:
-        name: "{{ service_name }}"
-        enabled: yes
-        state: started
+    - name: Create a directory
+      ansible.builtin.file:
+        path: /satya
+        state: directory
+        mode: '0777'
+    
